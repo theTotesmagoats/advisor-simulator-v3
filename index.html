@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ATLAS: THE BOOK v3.0 - NNA SIMULATOR</title>
+<title>ATLAS: THE BOOK v4.0 - NNA SIMULATOR</title>
 <style>
     :root {
         --win-bg: #c0c0c0; --win-high: #ffffff; --win-shadow: #808080;
@@ -21,16 +21,22 @@
 
     .window { background: var(--win-bg); box-shadow: inset 1px 1px var(--win-high), inset -1px -1px var(--win-shadow), 1px 1px 0px 1px var(--win-deep); padding: 3px; display: flex; flex-direction: column; margin-bottom: 8px; }
     .title-bar { background: var(--win-blue); height: 20px; padding: 2px 6px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: bold; font-size: 12px; letter-spacing: 0.5px; flex-shrink: 0; }
-    .content-area { padding: 6px; flex-grow: 1; }
-    .inset-panel { box-shadow: inset 1px 1px var(--win-shadow), inset -1px -1px var(--win-high); padding: 8px; background: #dfdfdf; }
+    .content-area { padding: 6px; flex-grow: 1; overflow-y: auto; }
     
     .header-dashboard { display: flex; gap: 8px; margin-bottom: 8px; flex-shrink: 0; height: 60px; }
     .logo-block { background: #000; padding: 0 15px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px solid var(--win-shadow); box-shadow: inset 2px 2px #000, inset -2px -2px #444; flex: 1; }
     .logo-main { color: #d4af37; font-family: 'Courier New', monospace; font-size: 28px; font-weight: bold; letter-spacing: 4px; text-shadow: 0px 0px 4px #d4af37; margin: 0; }
     .logo-sub { color: #888; font-family: 'Tahoma', sans-serif; font-size: 10px; letter-spacing: 6px; margin-top: 2px; }
 
-    .grid-container { display: grid; grid-template-columns: 320px 1fr 320px; gap: 8px; flex-grow: 1; overflow: hidden; min-height: 0; }
-    .col { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+    .grid-container { display: flex; gap: 8px; flex-grow: 1; overflow: hidden; min-height: 0; }
+    
+    .col { 
+        flex: 1; 
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
     
     .metric-lg { font-size: 24px; font-weight: bold; font-family: 'Courier New', monospace; color: #006400; }
     .metric-md { font-size: 16px; font-weight: bold; font-family: 'Courier New', monospace; }
@@ -61,11 +67,11 @@
     }
 
     .time-allocator { display: flex; align-items: center; justify-content: space-between; background: #d4d0c8; border: 1px solid var(--win-shadow); padding: 4px 6px; margin-bottom: 4px; box-shadow: inset 1px 1px var(--win-high); }
-    .time-label { width: 120px; font-weight: bold; font-size: 12px; line-height: 1.1; }
+    .time-label { width: 120px; font-weight: bold; font-size: 12px; line-height: 1.1; flex-shrink: 0; }
     .time-controls { display: flex; align-items: center; gap: 8px; }
     .btn-time { width: 24px; height: 24px; font-weight: bold; background: #dfdfdf; border: 1px solid #000; box-shadow: inset 1px 1px #fff, inset -1px -1px #888; cursor: pointer; }
     .btn-time:active { box-shadow: inset 1px 1px #888, inset -1px -1px #fff; }
-    .time-val { width: 30px; text-align: center; font-family: 'Courier New', monospace; font-weight: bold; font-size: 14px; background: #000; color: #0f0; border: 1px solid #444; padding: 2px; }
+    .time-val { width: 30px; text-align: center; font-family: 'Courier New', monospace; font-weight: bold; font-size: 14px; background: #000; color: #0f0; border: 1px solid #444; padding: 2px; flex-shrink: 0; }
     
     .execute-btn { width: 100%; height: 50px; font-size: 18px; font-weight: bold; background: #8b0000; color: #fff; border: 2px solid #000; cursor: pointer; box-shadow: inset 2px 2px #ff4c4c, inset -2px -2px #4d0000; letter-spacing: 2px; transition: 0.1s; }
     .execute-btn:active { box-shadow: inset 2px 2px #4d0000, inset -2px -2px #ff4c4c; background: #660000; }
@@ -76,8 +82,6 @@
     
     .bar-wrap { height: 12px; background: #000; border: 1px solid #444; position: relative; margin-top: 4px; box-shadow: inset 1px 1px #000; }
     .bar-fill { height: 100%; position: absolute; left: 0; top: 0; transition: width 0.3s, background 0.3s; }
-    
-    #log { background: #fff; border: 1px solid var(--win-shadow); padding: 6px; font-family: 'Courier New', monospace; font-size: 11px; height: 150px; overflow-y: auto; line-height: 1.4; box-shadow: inset 1px 1px #888; }
     
     .ledger-row { display: flex; justify-content: space-between; border-bottom: 1px dotted #888; padding: 3px 0; font-family: 'Courier New', monospace; font-size: 12px; }
 
@@ -160,7 +164,7 @@
     <div class="header-dashboard">
         <div class="logo-block">
             <div class="logo-main">ATLAS: THE BOOK</div>
-            <div class="logo-sub">RETAIL ADVISORY TERMINAL v3.0 - NNA EDITION</div>
+            <div class="logo-sub">RETAIL ADVISORY TERMINAL v4.0 - NNA EDITION</div>
         </div>
         
         <div class="window" style="margin: 0; width: 200px;">
@@ -179,9 +183,9 @@
 
     <div class="grid-container">
         
+        <!-- LEFT COLUMN -->
         <div class="col">
-            <!-- Level Progression Panel -->
-            <div class="window"><div class="title-bar">LEVEL PROGRESSION</div><div class="content-area inset-panel">
+            <div class="window"><div class="title-bar">LEVEL PROGRESSION</div><div class="content-area">
                 <div id="level_badge" class="level-badge active">
                     <div style="font-size: 20px; font-weight: bold;">Level <span id="val_level">1</span></div>
                     <div style="font-size: 12px;">NNA Target: $3M/yr</div>
@@ -208,7 +212,7 @@
             </div></div>
 
             <!-- AUM & Cash Flow -->
-            <div class="window"><div class="title-bar" style="background:#551a8b;">NET ASSETS (AUM)</div><div class="content-area inset-panel">
+            <div class="window"><div class="title-bar" style="background:#551a8b;">NET ASSETS (AUM)</div><div class="content-area">
                 <div style="text-align: center; margin-bottom: 8px;">
                     <div class="metric-label">TOTAL BOOK</div>
                     <div class="metric-lg" id="val_aum_total">$0</div>
@@ -224,7 +228,7 @@
                 </div>
             </div></div>
             
-            <div class="window"><div class="title-bar" style="background:#4a90e2;">CASH FLOW & PAYOUT</div><div class="content-area inset-panel">
+            <div class="window"><div class="title-bar" style="background:#4a90e2;">CASH FLOW & PAYOUT</div><div class="content-area">
                 <div class="ledger-row" style="font-weight:bold; border-bottom: 2px solid #888;"><span>Personal Cash:</span><span id="val_cash">$15,000</span></div>
                 
                 <div class="ledger-row"><span>Gross Commissions (TTM):</span><span id="val_gross_comm">$0</span></div>
@@ -238,7 +242,7 @@
             </div></div>
             
             <!-- Client Satisfaction Panel -->
-            <div class="window"><div class="title-bar">CLIENT SATISFACTION & GROWTH</div><div class="content-area inset-panel">
+            <div class="window"><div class="title-bar">CLIENT SATISFACTION & GROWTH</div><div class="content-area">
                 
                 <div style="margin-bottom: 10px;">
                     <div class="metric-label" data-tooltip="Based on client retention, referrals, and trust. Drops if clients feel pressured or leave despite good service.">Client Satisfaction Score</div>
@@ -271,9 +275,9 @@
             </div></div>
         </div>
 
+        <!-- MIDDLE COLUMN -->
         <div class="col">
-            <!-- Time Matrix -->
-            <div class="window" style="border: 2px solid #d4af37;"><div class="title-bar" style="background:#d4af37; color:#000;">THE GRIND (TIME MATRIX)</div><div class="content-area inset-panel">
+            <div class="window" style="border: 2px solid #d4af37;"><div class="title-bar" style="background:#d4af37; color:#000;">THE GRIND (TIME MATRIX)</div><div class="content-area">
                 
                 <div class="time-allocator">
                     <div class="time-label">PROSPECTING<br><span style="font-size:9px; font-weight:normal;">Generate leads</span></div>
@@ -323,14 +327,15 @@
             </div></div>
             
             <!-- Event Log -->
-            <div class="window"><div class="title-bar">EVENT LOG</div><div class="content-area" style="padding:0;">
-                <div id="log">SYSTEM INITIALIZED. FOCUS ON NET NEW ASSETS (NNA) FOR PROGRESSION.</div>
+            <div class="window"><div class="title-bar">EVENT LOG</div><div class="content-area">
+                <div id="log" style="font-family:'Courier New', monospace; font-size: 11px; height: 200px;">SYSTEM INITIALIZED. FOCUS ON NET NEW ASSETS (NNA) FOR PROGRESSION.</div>
             </div></div>
         </div>
 
+        <!-- RIGHT COLUMN -->
         <div class="col">
             <!-- Market & Risk -->
-            <div class="window"><div class="title-bar" style="background:#b22222;">MARKET RISK</div><div class="content-area inset-panel">
+            <div class="window"><div class="title-bar" style="background:#b22222;">MARKET RISK</div><div class="content-area">
                 <div class="metric-label" style="display:flex; justify-content:space-between;"><span>VOLATILITY (VIX)</span><span id="txt_vix">15.0</span></div>
                 <div class="bar-wrap"><div class="bar-fill" id="bar_vix" style="background:#ff8c00; width:19%;"></div></div>
                 
@@ -341,7 +346,7 @@
             </div></div>
 
             <!-- Product Performance -->
-            <div class="window"><div class="title-bar" style="background:#4a90e2;">PRODUCT PERFORMANCE (NNA METRICS)</div><div class="content-area inset-panel">
+            <div class="window"><div class="title-bar" style="background:#4a90e2;">PRODUCT PERFORMANCE (NNA METRICS)</div><div class="content-area">
                 
                 <div class="metric-label">Annuity/Insurance Book</div>
                 <div class="ledger-row"><span>Conversion Rate:</span><span id="val_ins_conv">8%</span></div>
@@ -361,7 +366,7 @@
             </div></div>
 
             <!-- Level Progression Helper -->
-            <div class="window"><div class="title-bar" style="background:#8b0000;">LEVEL PATH (NNA GOALS)</div><div class="content-area inset-panel">
+            <div class="window"><div class="title-bar" style="background:#8b0000;">LEVEL PATH (NNA GOALS)</div><div class="content-area">
                 <div id="level_table"></div>
                 <button class="staff-btn" onclick="reset_simulation()" style="margin-top:8px; width:100%;">RESET SIMULATION</button>
             </div></div>
